@@ -1,137 +1,134 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Code, Terminal, Smartphone, Brain, Database, Mail, Phone, MapPin, Linkedin, Github, Calendar, Building2, Send, CheckCircle2, ExternalLink, Layers, Zap, Globe, Download, BookOpen, Sparkles, Award, TrendingUp, Lightbulb } from 'lucide-react';
+import { Code, Terminal, Smartphone, Brain, Database, Mail, Phone, MapPin, Linkedin, Github, Calendar, Building2, Send, CheckCircle2, ExternalLink, Layers, Zap, Globe, Download, BookOpen, Sparkles, Award, TrendingUp, Lightbulb, Cpu, Activity } from 'lucide-react';
 
 export default function Portfolio() {
   const [activeSection, setActiveSection] = useState('home');
   const [isVisible, setIsVisible] = useState(false);
   const [visibleBars, setVisibleBars] = useState([]);
   const [formStatus, setFormStatus] = useState('');
-  const [isDarkTheme, setIsDarkTheme] = useState(false);
-  const [lampPulling, setLampPulling] = useState(false);
+  const [theme, setTheme] = useState('purple');
   const proficiencyRef = useRef(null);
 
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
+  useEffect(() => { setIsVisible(true); }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setTimeout(() => setVisibleBars(['frontend', 'backend', 'app', 'ai']), 300);
+            setTimeout(() => setVisibleBars(['eda', 'programming', 'measurement', 'mixed']), 300);
           }
         });
       },
       { threshold: 0.3 }
     );
-
-    if (proficiencyRef.current) {
-      observer.observe(proficiencyRef.current);
-    }
-
+    if (proficiencyRef.current) observer.observe(proficiencyRef.current);
     return () => observer.disconnect();
   }, []);
 
   const toggleTheme = () => {
-    setLampPulling(true);
-    setTimeout(() => {
-      setIsDarkTheme(!isDarkTheme);
-      setLampPulling(false);
-    }, 600);
+    setTheme(prev => prev === 'purple' ? 'teal' : 'purple');
   };
+
+  const themes = {
+    purple: {
+      primary: 'purple-600',
+      primaryHover: 'purple-700',
+      secondary: 'purple-400',
+      light: 'purple-50',
+      lightBorder: 'purple-200',
+      textPrimary: 'purple-600',
+      textSecondary: 'purple-700',
+      gradient: 'from-purple-600 to-purple-700',
+      heroLeft: 'from-purple-700 via-purple-500 to-indigo-600',
+      shadow: 'purple-500/30',
+      leftBg: 'bg-gradient-to-br from-purple-700 via-purple-500 to-indigo-600'
+    },
+    teal: {
+      primary: 'teal-600',
+      primaryHover: 'teal-700',
+      secondary: 'teal-400',
+      light: 'teal-50',
+      lightBorder: 'teal-200',
+      textPrimary: 'teal-600',
+      textSecondary: 'teal-700',
+      gradient: 'from-teal-600 to-teal-700',
+      heroLeft: 'from-teal-700 via-teal-500 to-cyan-600',
+      shadow: 'teal-500/30',
+      leftBg: 'bg-gradient-to-br from-teal-700 via-teal-500 to-cyan-600'
+    }
+  };
+
+  const currentTheme = themes[theme];
 
   const experiences = [
     {
-      title: "Full Stack Developer",
-      organization: "Pollyanna Consultancy Services",
-      period: "April 2025 - September 2025",
-      location: "Remote",
-      icon: Code,
+      title: "B.Tech Student — Electronics Engineering",
+      organization: "Banasthali Vidyapith",
+      period: "Jul 2023 – May 2027",
+      location: "Rajasthan, India",
+      icon: BookOpen,
       highlights: [
-        "Developed and maintained full-stack web and Android applications using React.js, React Native, and Django",
-        "Implemented responsive UI components and optimized backend APIs for enhanced performance",
-        "Collaborated with cross-functional teams to deliver scalable solutions aligned with client requirements"
+        "Maintaining outstanding CGPA of 9.46/10 in VLSI Design & Technology specialization",
+        "Active projects in PLL characterization, CMOS voltage reference design, and device simulation",
+        "Certified in VLSI Design from NIELIT, Calicut"
       ],
-      tags: ["React.js", "React Native", "Django", "Full Stack"]
-    },
-    {
-      title: "Intern",
-      organization: "Shanti Anand Wellness Pvt Ltd",
-      period: "Jan 2025 - Feb 2025",
-      location: "Bilaspur, India",
-      icon: Building2,
-      highlights: [
-        "Contributed to website design and development projects impacting community wellness initiatives",
-        "Assisted in conducting online and offline technical and soft-skills training programs",
-        "Collaborated on digital solutions to improve patient engagement and service delivery"
-      ],
-      tags: ["Web Development", "Training", "Digital Solutions"]
+      tags: ["VLSI", "CMOS", "Verilog", "VHDL", "Cadence"]
     }
   ];
 
   const projects = [
     {
-      icon: Brain,
-      title: "Social Media Analysis and AI Content Generator",
-      description: "AI-powered platform for analyzing social media trends and generating SEO-optimized content",
-      detail: "94% accuracy in sentiment analysis using OpenAI API, Selenium, and TensorFlow. Built chatbot generating SEO-optimized video titles, tags, and scripts"
+      icon: Activity,
+      title: "PLL Signal Characterization & Validation Platform",
+      description: "Implemented and analyzed a Phase Locked Loop system to study frequency stability and locking behavior",
+      detail: "Tools: Oscilloscope, MATLAB/Python, Signal Generator. Developed automated scripts for data acquisition and performance reports across operating conditions."
     },
     {
-      icon: Smartphone,
-      title: "OrgPay - Android Finance Application",
-      description: "Comprehensive Android finance app with secure authentication and transaction system",
-      detail: "Implemented OTP verification, MPIN setup, and robust financial transactions. Improved user experience by 85% and transaction security by 99%"
+      icon: Zap,
+      title: "Ultra-Low Power CMOS Voltage Reference for IoT Sensors",
+      description: "Designed a low-power CMOS voltage reference (~1–1.25V) focusing on power efficiency and temperature stability",
+      detail: "Tools: Cadence Virtuoso. Analyzed circuit behavior through simulation and evaluated performance across operating conditions."
     },
     {
       icon: Brain,
-      title: "Mental Health Companion Web App",
-      description: "Secure full-stack mental health application with ML-powered features",
-      detail: "Built using MERN stack with JWT authentication, mood tracking, and self-assessment quizzes. Focus on user privacy and smooth experience"
+      title: "Perovskite LED Device Simulation & Analysis",
+      description: "Simulated Perovskite LED device structures to analyze electrical characteristics and material parameter effects",
+      detail: "Tools: Silvaco TCAD. Investigated device behavior using TCAD modeling and generated reports summarizing optimization results."
     }
   ];
 
   const proficiencyData = [
-    { category: "Frontend Development", percentage: 95, icon: Code },
-    { category: "Backend Development", percentage: 90, icon: Database },
-    { category: "App Development", percentage: 88, icon: Smartphone },
-    { category: "AI/ML", percentage: 82, icon: Brain }
+    { category: "EDA & Simulation Tools", percentage: 88, icon: Cpu, key: 'eda' },
+    { category: "Programming & Automation", percentage: 82, icon: Code, key: 'programming' },
+    { category: "Measurement & Data Analysis", percentage: 90, icon: Activity, key: 'measurement' },
+    { category: "Mixed-Signal Validation", percentage: 85, icon: Zap, key: 'mixed' }
   ];
 
   const skills = {
-    languages: ["JavaScript", "TypeScript", "Python", "C++", "Java", "SQL", "Solidity"],
-    frameworks: ["React.js", "Next.js", "React Native", "Express.js", "Node.js", "TailwindCSS", "Redux"],
-    databases: ["MongoDB", "PostgreSQL", "Firebase", "MySQL"],
-    tools: ["Git", "GitHub", "Vercel", "Postman", "OpenAI API", "Selenium", "Stripe API"]
-  };
-
-  const handleDownloadCV = () => {
-    window.open('/Neeraj_Kumar_Dubey_Resume.pdf', '_blank');
+    eda: ["Cadence Virtuoso", "Silvaco TCAD", "Xilinx Vivado"],
+    hardware: ["Oscilloscope", "Spectrum Analyzer", "Signal Generator", "Lab Instrumentation"],
+    programming: ["Python", "MATLAB", "C/C++", "Verilog", "VHDL"],
+    focus: ["SerDes", "PLL", "ADC", "Mixed-Signal", "Signal Integrity", "CMOS Design"]
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setFormStatus('sending');
-
     const formData = new FormData(e.target);
-
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          access_key: '43062d9a-a4bb-44aa-88de-6118433b02c3',
+          access_key: 'YOUR_ACCESS_KEY',
           name: formData.get('name'),
           email: formData.get('email'),
           subject: formData.get('subject'),
           message: formData.get('message')
         })
       });
-
       const result = await response.json();
-
       if (result.success) {
         setFormStatus('success');
         e.target.reset();
@@ -140,123 +137,38 @@ export default function Portfolio() {
         setFormStatus('error');
         setTimeout(() => setFormStatus(''), 5000);
       }
-    } catch (error) {
+    } catch {
       setFormStatus('error');
       setTimeout(() => setFormStatus(''), 5000);
     }
   };
 
+  const photoSrc = "data:image/jpeg;base64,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";
+
   return (
-    <div className={`min-h-screen ${isDarkTheme ? 'bg-navy-950' : 'bg-orange-50'} relative overflow-hidden transition-colors duration-500`}>
-      <style>{`
-        @keyframes lampPull {
-          0%, 100% { transform: translateY(0) rotate(0deg); }
-          25% { transform: translateY(20px) rotate(-5deg); }
-          75% { transform: translateY(15px) rotate(5deg); }
-        }
-        
-        .lamp-pulling {
-          animation: lampPull 0.6s ease-in-out;
-        }
-        
-        .lamp-glow {
-          filter: drop-shadow(0 0 20px ${isDarkTheme ? '#60a5fa' : '#ea580c'});
-        }
-        
-        @keyframes swing {
-          0%, 100% { transform: rotate(0deg); }
-          25% { transform: rotate(3deg); }
-          75% { transform: rotate(-3deg); }
-        }
-        
-        .lamp-cord:hover {
-          animation: swing 1s ease-in-out infinite;
-        }
-
-        /* Custom Navy Colors */
-        .bg-navy-50 { background-color: #f0f4f8; }
-        .bg-navy-100 { background-color: #d9e2ec; }
-        .bg-navy-200 { background-color: #bcccdc; }
-        .bg-navy-300 { background-color: #9fb3c8; }
-        .bg-navy-400 { background-color: #829ab1; }
-        .bg-navy-500 { background-color: #627d98; }
-        .bg-navy-600 { background-color: #486581; }
-        .bg-navy-700 { background-color: #334e68; }
-        .bg-navy-800 { background-color: #243b53; }
-        .bg-navy-900 { background-color: #102a43; }
-        .bg-navy-950 { background-color: #0a1929; }
-        
-        .text-navy-600 { color: #486581; }
-        .text-navy-700 { color: #334e68; }
-        .text-navy-800 { color: #243b53; }
-        .text-navy-900 { color: #102a43; }
-        
-        .border-navy-200 { border-color: #bcccdc; }
-        .border-navy-400 { border-color: #829ab1; }
-        .border-navy-600 { border-color: #486581; }
-        .border-navy-700 { border-color: #334e68; }
-        .border-navy-800 { border-color: #243b53; }
-        
-        .from-navy-400 { --tw-gradient-from: #829ab1; }
-        .from-navy-500 { --tw-gradient-from: #627d98; }
-        .from-navy-600 { --tw-gradient-from: #486581; }
-        .to-navy-500 { --tw-gradient-to: #627d98; }
-        .to-navy-600 { --tw-gradient-to: #486581; }
-        .to-navy-700 { --tw-gradient-to: #334e68; }
-        .to-navy-800 { --tw-gradient-to: #243b53; }
-      `}</style>
-
-      {/* Clean Minimalist Navigation */}
-      <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${isDarkTheme ? 'bg-black' : 'bg-white'}`}>
-        <div className="max-w-7xl mx-auto px-8 py-5">
-          <div className="flex justify-between items-center">
-            {/* Simple Text Logo */}
-            <div className="flex items-center gap-2">
-              <span className={`text-2xl font-bold transition-colors duration-500 ${isDarkTheme ? 'text-white' : 'text-gray-900'}`}>
-                Neeraj Kumar
-              </span>
-            </div>
-
-            {/* Navigation Links */}
-            <div className="flex items-center gap-12">
-              <div className="flex gap-8">
-                {['Home', 'About', 'Experience', 'Proficiency', 'Skills', 'Education', 'Contact'].map((item) => (
-                  <button
-                    key={item}
-                    onClick={() => {
-                      setActiveSection(item.toLowerCase());
-                      document.getElementById(item.toLowerCase())?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className={`text-sm font-medium transition-all duration-300 bg-transparent border-0 p-0 ${
-                      activeSection === item.toLowerCase() 
-                        ? isDarkTheme ? 'text-orange-500' : 'text-orange-600'
-                        : isDarkTheme ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'
-                    }`}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-
-              {/* Simple Theme Toggle */}
+    <div className="min-h-screen bg-gray-50 relative overflow-hidden">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-lg z-50 border-b border-gray-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <div className="flex items-center gap-2">
+            <span className="text-xl font-bold text-gray-800">Apoorva Sharma</span>
+          </div>
+          <div className="flex items-center gap-6">
+            {['Home', 'About', 'Experience', 'Proficiency', 'Skills', 'Education', 'Contact'].map((item) => (
               <button
-                onClick={toggleTheme}
-                className={`p-2 rounded-full transition-all duration-300 bg-transparent border-0 ${
-                  isDarkTheme 
-                    ? 'hover:bg-gray-800' 
-                    : 'hover:bg-gray-100'
-                }`}
-                aria-label="Toggle theme"
+                key={item}
+                onClick={() => {
+                  setActiveSection(item.toLowerCase());
+                  document.getElementById(item.toLowerCase())?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className={`text-sm font-medium transition-all duration-300 hover:text-${currentTheme.primary} ${activeSection === item.toLowerCase() ? `text-${currentTheme.primary}` : 'text-gray-600'}`}
               >
-                <Lightbulb 
-                  className={`w-5 h-5 transition-all duration-500 ${
-                    isDarkTheme 
-                      ? 'text-yellow-400' 
-                      : 'text-gray-700'
-                  }`}
-                />
+                {item}
               </button>
-            </div>
+            ))}
+            <button onClick={toggleTheme} className={`p-2 rounded-lg bg-${currentTheme.primary} hover:bg-${currentTheme.primaryHover} transition-colors`} aria-label="Toggle theme">
+              <Lightbulb className="w-5 h-5 text-white" />
+            </button>
           </div>
         </div>
       </nav>
@@ -264,70 +176,51 @@ export default function Portfolio() {
       {/* Hero Section */}
       <section id="home" className={`relative pt-20 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         <div className="flex min-h-screen">
-          {/* Left Side - Profile Image */}
-          <div className={`w-1/2 ${isDarkTheme ? 'bg-gradient-to-br from-blue-600 via-blue-500 to-blue-700' : 'bg-gradient-to-br from-orange-600 via-orange-500 to-amber-700'} flex flex-col justify-center items-center p-12 relative overflow-hidden transition-all duration-500`}>
-            {/* Animated Grid Pattern */}
+          {/* Left Side */}
+          <div className={`w-1/2 ${currentTheme.leftBg} flex flex-col justify-center items-center p-12 relative overflow-hidden`}>
             <div className="absolute inset-0 opacity-10">
               <div className="absolute inset-0" style={{
                 backgroundImage: `linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)`,
                 backgroundSize: '50px 50px'
               }}></div>
             </div>
-
-            {/* Decorative Circles */}
-            <div className="absolute top-20 left-20 w-32 h-32 bg-white/20 rounded-full blur-2xl animate-pulse"></div>
-            <div className={`absolute bottom-32 right-20 w-48 h-48 ${isDarkTheme ? 'bg-blue-300/30' : 'bg-orange-300/30'} rounded-full blur-3xl animate-pulse`} style={{animationDelay: '1s'}}></div>
-
-            {/* Profile Photo */}
             <div className="relative w-full max-w-md flex items-center justify-center z-10">
-              <div className="w-96 h-96 rounded-full overflow-hidden border-8 border-white/40 shadow-2xl shadow-navy-600/50">
-                <img
-                  src="/neerr.jpeg"
-                  alt="Neeraj Kumar Dubey"
-                  className="w-full h-full object-cover"
-                />
+              <div className="w-80 h-80 rounded-full overflow-hidden border-8 border-white/40 shadow-2xl">
+                <img src={photoSrc} alt="Apoorva Sharma" className="w-full h-full object-cover object-top" />
               </div>
             </div>
-
-            {/* Social Links */}
             <div className="absolute bottom-12 left-12 flex gap-6 z-10">
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors border border-white/30">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors border border-white/30 shadow-lg">
                 <Linkedin className="w-6 h-6 text-white" />
               </a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors border border-white/30">
-                <Github className="w-6 h-6 text-white" />
-              </a>
-              <a href="https://portfolio.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors border border-white/30">
-                <Globe className="w-6 h-6 text-white" />
+              <a href="mailto:ap25sharma@gmail.com" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors border border-white/30 shadow-lg">
+                <Mail className="w-6 h-6 text-white" />
               </a>
             </div>
           </div>
 
           {/* Right Side */}
-          <div className={`w-1/2 ${isDarkTheme ? 'bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950' : 'bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100'} flex flex-col justify-center items-start p-16 transition-all duration-500`}>
-            <div className={`text-sm ${isDarkTheme ? 'text-blue-400' : 'text-orange-700'} mb-4 tracking-wider font-mono transition-colors duration-500`}>// Full Stack Developer</div>
-            <h1 className={`text-7xl font-bold mb-6 leading-tight ${isDarkTheme ? 'text-white' : 'text-gray-900'} transition-colors duration-500`}>
-              Neeraj Kumar<br />Dubey
+          <div className="w-1/2 bg-gradient-to-br from-slate-50 to-white flex flex-col justify-center items-start p-16">
+            <div className={`text-sm text-${currentTheme.primary} mb-4 tracking-wider font-mono`}>// VLSI Design & Electronics Engineer</div>
+            <h1 className="text-7xl font-bold mb-6 leading-tight text-gray-900">
+              Apoorva<br />Sharma
             </h1>
-            <p className={`text-xl ${isDarkTheme ? 'text-gray-300' : 'text-gray-700'} mb-10 leading-relaxed max-w-xl transition-colors duration-500`}>
-              Building scalable, user-centric applications that solve real-world problems. Specializing in full-stack development with React, Node.js, and AI/ML integration.
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed max-w-xl">
+              Electronics engineering student specializing in VLSI Design & Technology. Passionate about mixed-signal validation, silicon characterization, and EDA-driven circuit design.
             </p>
             <div className="flex gap-4">
               <button
-                onClick={handleDownloadCV}
-                className={`px-10 py-4 ${isDarkTheme ? 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-blue-500/50' : 'bg-gradient-to-r from-orange-600 to-amber-700 hover:from-orange-700 hover:to-amber-800 shadow-orange-500/50'} text-white rounded-lg font-medium transition-all duration-300 shadow-lg flex items-center gap-2`}
+                onClick={() => { setActiveSection('contact'); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}
+                className={`px-10 py-4 bg-gradient-to-r ${currentTheme.gradient} text-white font-bold rounded-lg hover:opacity-90 transition-all duration-300 shadow-lg shadow-${currentTheme.shadow} flex items-center gap-2`}
               >
-                <Download className="w-5 h-5" />
-                Download Resume
+                <Mail className="w-5 h-5" />
+                Get in Touch
               </button>
               <button
-                onClick={() => {
-                  setActiveSection('contact');
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }}
-                className={`px-10 py-4 border-2 ${isDarkTheme ? 'border-blue-400 text-blue-400 hover:bg-blue-400' : 'border-orange-600 text-orange-600 hover:bg-orange-600'} hover:text-white rounded-lg font-medium transition-all duration-300`}
+                onClick={() => { setActiveSection('about'); document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }); }}
+                className={`px-10 py-4 border-2 border-${currentTheme.primary} text-${currentTheme.primary} rounded-lg font-medium hover:bg-${currentTheme.primary} hover:text-white transition-all duration-300`}
               >
-                Get in Touch
+                Learn More
               </button>
             </div>
           </div>
@@ -335,134 +228,67 @@ export default function Portfolio() {
       </section>
 
       {/* About Section */}
-      <section id="about" className={`min-h-screen flex items-center px-6 ${isDarkTheme ? 'bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950' : 'bg-white'} transition-all duration-500`}>
+      <section id="about" className="min-h-screen flex items-center px-6 bg-white py-20">
         <div className="max-w-7xl mx-auto w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className={`text-7xl font-bold mb-12 bg-gradient-to-r ${isDarkTheme ? 'from-blue-400 to-blue-500' : 'from-orange-600 to-amber-700'} bg-clip-text text-transparent transition-all duration-500`}>About Me</h2>
-              <p className={`text-2xl ${isDarkTheme ? 'text-gray-200' : 'text-gray-900'} mb-8 leading-relaxed transition-colors duration-500`}>
-                I'm Neeraj, a full-stack developer from Delhi, India.
-              </p>
-              <p className={`text-lg ${isDarkTheme ? 'text-gray-400' : 'text-gray-600'} mb-6 leading-relaxed transition-colors duration-500`}>
-                I specialize in building modern web and mobile applications using cutting-edge technologies. My expertise spans across frontend frameworks like React and React Native, backend development with Node.js and Express, and integrating AI/ML capabilities to create intelligent solutions.
-              </p>
-              <p className={`text-lg ${isDarkTheme ? 'text-gray-400' : 'text-gray-600'} leading-relaxed transition-colors duration-500`}>
-                Currently pursuing B.Tech in Computer Science at Guru Ghasidas University (CGPA: 8.38/10), I've delivered projects ranging from finance applications to AI-powered content generators, always focusing on scalability and user experience.
-              </p>
-            </div>
-
-            {/* Animated Tech Stack Visualization */}
-            <div className="flex justify-center items-center">
-              <svg className="w-full max-w-lg h-auto" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="150" y="250" width="200" height="140" fill={isDarkTheme ? "#1e3a8a" : "#c2410c"} rx="8" />
-                <rect x="100" y="380" width="300" height="15" fill={isDarkTheme ? "#1e40af" : "#ea580c"} rx="4" />
-                <rect x="165" y="265" width="170" height="110" fill={isDarkTheme ? "#0f172a" : "#451a03"} rx="4" />
-                
-                <g className="animate-pulse">
-                  <rect x="180" y="280" width="60" height="6" fill={isDarkTheme ? "#60a5fa" : "#fb923c"} rx="2" opacity="0.9" />
-                  <rect x="180" y="295" width="90" height="6" fill={isDarkTheme ? "#60a5fa" : "#fb923c"} rx="2" opacity="0.7" />
-                  <rect x="180" y="310" width="50" height="6" fill={isDarkTheme ? "#60a5fa" : "#fb923c"} rx="2" opacity="0.8" />
-                  <rect x="180" y="325" width="100" height="6" fill={isDarkTheme ? "#93c5fd" : "#fdba74"} rx="2" opacity="0.6" />
-                  <rect x="180" y="340" width="70" height="6" fill={isDarkTheme ? "#93c5fd" : "#fdba74"} rx="2" opacity="0.9" />
-                </g>
-
-                <g className="animate-pulse" opacity="0.8">
-                  <circle cx="80" cy="150" r="25" fill={isDarkTheme ? "#3b82f6" : "#ea580c"} opacity="0.2" />
-                  <text x="80" y="160" textAnchor="middle" fill={isDarkTheme ? "#3b82f6" : "#ea580c"} fontSize="20" fontWeight="bold">R</text>
-                  
-                  <circle cx="420" cy="180" r="25" fill={isDarkTheme ? "#60a5fa" : "#fb923c"} opacity="0.2" />
-                  <text x="420" y="190" textAnchor="middle" fill={isDarkTheme ? "#60a5fa" : "#fb923c"} fontSize="20" fontWeight="bold">N</text>
-                  
-                  <circle cx="100" cy="380" r="20" fill={isDarkTheme ? "#93c5fd" : "#fdba74"} opacity="0.2" />
-                  <text x="100" y="388" textAnchor="middle" fill={isDarkTheme ? "#93c5fd" : "#fdba74"} fontSize="18" fontWeight="bold">AI</text>
-                  
-                  <circle cx="400" cy="350" r="20" fill={isDarkTheme ? "#3b82f6" : "#ea580c"} opacity="0.2" />
-                  <text x="400" y="358" textAnchor="middle" fill={isDarkTheme ? "#3b82f6" : "#ea580c"} fontSize="16" fontWeight="bold">DB</text>
-                </g>
-
-                <ellipse cx="380" cy="300" rx="20" ry="6" fill="#78350f" />
-                <rect x="360" y="300" width="40" height="50" fill={isDarkTheme ? "#3b82f6" : "#ea580c"} rx="4" />
-                <ellipse cx="380" cy="300" rx="20" ry="6" fill={isDarkTheme ? "#3b82f6" : "#ea580c"} />
-                
-                <g className="animate-pulse" opacity="0.6">
-                  <path d="M372 285 Q372 270, 368 260" stroke={isDarkTheme ? "#93c5fd" : "#fdba74"} strokeWidth="2" fill="none" strokeLinecap="round" />
-                  <path d="M380 280 Q380 265, 384 255" stroke={isDarkTheme ? "#93c5fd" : "#fdba74"} strokeWidth="2" fill="none" strokeLinecap="round" />
-                  <path d="M388 285 Q388 270, 392 260" stroke={isDarkTheme ? "#93c5fd" : "#fdba74"} strokeWidth="2" fill="none" strokeLinecap="round" />
-                </g>
-
-                <text x="50" y="100" fill={isDarkTheme ? "#3b82f6" : "#ea580c"} fontSize="80" opacity="0.1" fontFamily="monospace">{'{'}</text>
-                <text x="430" y="450" fill={isDarkTheme ? "#93c5fd" : "#fdba74"} fontSize="80" opacity="0.1" fontFamily="monospace">{'}'}</text>
-              </svg>
-            </div>
+          <div className="text-center mb-16">
+            <h2 className={`text-6xl font-bold text-${currentTheme.primary} mb-4`}>About Me</h2>
+            <div className={`w-24 h-1 bg-${currentTheme.primary} mx-auto`}></div>
+          </div>
+          <div className="text-center max-w-4xl mx-auto">
+            <p className="text-xl text-gray-700 mb-6 leading-relaxed">
+              I'm Apoorva, an Electronics Engineering student from Banasthali Vidyapith, Rajasthan, specializing in VLSI Design & Technology.
+            </p>
+            <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+              With a strong foundation in EDA tools like Cadence Virtuoso and Silvaco TCAD, I've designed CMOS circuits, simulated device structures, and built automated measurement platforms. My interest lies at the intersection of analog design and digital systems — particularly mixed-signal LSI circuit validation including high-speed interfaces like SerDes, PLL, and ADC.
+            </p>
+            <p className="text-lg text-gray-600 leading-relaxed">
+              Certified in VLSI Design from NIELIT Calicut and maintaining a CGPA of 9.46/10, I bring both academic excellence and hands-on lab experience to every project I undertake.
+            </p>
           </div>
         </div>
       </section>
 
       {/* Experience Section */}
-      <section id="experience" className={`py-20 px-6 ${isDarkTheme ? 'bg-navy-950' : 'bg-orange-50'} min-h-screen flex items-center transition-all duration-500`}>
+      <section id="experience" className="py-20 px-6 bg-gray-50 min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="mb-20 text-center">
-            <h2 className={`text-7xl font-bold bg-gradient-to-r ${isDarkTheme ? 'from-blue-400 to-blue-600' : 'from-orange-600 to-amber-700'} bg-clip-text text-transparent mb-4 transition-all duration-500`}>EXPERIENCE</h2>
-            <div className={`w-24 h-1 bg-gradient-to-r ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} mx-auto transition-all duration-500`}></div>
+            <h2 className={`text-6xl font-bold text-${currentTheme.primary} mb-4`}>EXPERIENCE</h2>
+            <div className={`w-24 h-1 bg-${currentTheme.primary} mx-auto`}></div>
           </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {experiences.map((exp, idx) => {
               const IconComponent = exp.icon;
               return (
-                <div
-                  key={idx}
-                  className={`group ${isDarkTheme ? 'bg-navy-900 border-navy-700 hover:border-blue-400/50 hover:shadow-blue-500/20' : 'bg-white border-orange-200 hover:border-orange-400/50 hover:shadow-orange-500/20'} rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border hover:-translate-y-2`}
-                >
+                <div key={idx} className={`group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl hover:shadow-${currentTheme.shadow} transition-all duration-500 border border-gray-200 hover:border-${currentTheme.primary} hover:-translate-y-2`}>
                   <div className="flex items-start justify-between mb-6">
                     <div className="flex items-start gap-4">
-                      <div className={`w-16 h-16 rounded-xl ${isDarkTheme ? 'bg-blue-600' : 'bg-orange-600'} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                      <div className={`w-16 h-16 rounded-xl bg-${currentTheme.primary} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                         <IconComponent className="w-8 h-8 text-white" />
                       </div>
                       <div>
-                        <h3 className={`text-2xl font-bold ${isDarkTheme ? 'text-white group-hover:text-blue-400' : 'text-gray-900 group-hover:text-orange-600'} mb-2 transition-colors`}>
-                          {exp.title}
-                        </h3>
-                        <p className={`${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} font-semibold flex items-center gap-2 transition-colors duration-500`}>
-                          <Building2 className="w-4 h-4" />
-                          {exp.organization}
+                        <h3 className={`text-2xl font-bold text-gray-800 mb-2 group-hover:text-${currentTheme.primary} transition-colors`}>{exp.title}</h3>
+                        <p className={`text-${currentTheme.textPrimary} font-semibold flex items-center gap-2`}>
+                          <Building2 className="w-4 h-4" />{exp.organization}
                         </p>
                       </div>
                     </div>
                   </div>
-
-                  <div className={`flex items-center gap-4 mb-6 ${isDarkTheme ? 'text-gray-400' : 'text-gray-500'} text-sm transition-colors duration-500`}>
-                    <div className="flex items-center gap-2">
-                      <Calendar className={`w-4 h-4 ${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} transition-colors duration-500`} />
-                      <span>{exp.period}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <MapPin className={`w-4 h-4 ${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} transition-colors duration-500`} />
-                      <span>{exp.location}</span>
-                    </div>
+                  <div className="flex items-center gap-4 mb-6 text-gray-500 text-sm">
+                    <div className="flex items-center gap-2"><Calendar className={`w-4 h-4 text-${currentTheme.primary}`} /><span>{exp.period}</span></div>
+                    <div className="flex items-center gap-2"><MapPin className={`w-4 h-4 text-${currentTheme.primary}`} /><span>{exp.location}</span></div>
                   </div>
-
-                  <div className={`w-full h-px bg-gradient-to-r from-transparent ${isDarkTheme ? 'via-navy-700' : 'via-orange-300'} to-transparent mb-6 transition-colors duration-500`}></div>
-
-                  <div className="mb-6">
-                    <div className="space-y-2">
-                      {exp.highlights.map((highlight, hIdx) => (
-                        <div key={hIdx} className="flex items-start gap-3">
-                          <div className={`w-1.5 h-1.5 rounded-full ${isDarkTheme ? 'bg-blue-400' : 'bg-orange-600'} flex-shrink-0 mt-2 transition-colors duration-500`}></div>
-                          <span className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-600'} text-sm leading-relaxed transition-colors duration-500`}>{highlight}</span>
-                        </div>
-                      ))}
-                    </div>
+                  <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent mb-6"></div>
+                  <div className="mb-6 space-y-2">
+                    {exp.highlights.map((h, hIdx) => (
+                      <div key={hIdx} className="flex items-start gap-3">
+                        <div className={`w-1.5 h-1.5 rounded-full bg-${currentTheme.primary} flex-shrink-0 mt-2`}></div>
+                        <span className="text-gray-600 text-sm leading-relaxed">{h}</span>
+                      </div>
+                    ))}
                   </div>
-
                   <div className="flex flex-wrap gap-2">
                     {exp.tags.map((tag, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className={`px-3 py-1.5 ${isDarkTheme ? 'bg-blue-500/10 text-blue-400 border-blue-500/30 hover:border-blue-400 hover:bg-blue-500/20' : 'bg-orange-50 text-orange-700 border-orange-200 hover:border-orange-400 hover:bg-orange-100'} rounded-full text-xs font-medium border transition-colors duration-500`}
-                      >
-                        {tag}
-                      </span>
+                      <span key={tIdx} className={`px-3 py-1.5 bg-${currentTheme.light} text-${currentTheme.textSecondary} rounded-full text-xs font-medium border border-${currentTheme.lightBorder} hover:border-${currentTheme.primary} transition-colors`}>{tag}</span>
                     ))}
                   </div>
                 </div>
@@ -473,40 +299,30 @@ export default function Portfolio() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className={`py-20 px-6 ${isDarkTheme ? 'bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950' : 'bg-white'} transition-all duration-500`}>
+      <section id="projects" className="py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="mb-16 text-center">
-            <h2 className={`text-7xl font-bold bg-gradient-to-r ${isDarkTheme ? 'from-blue-400 to-blue-500' : 'from-orange-600 to-amber-700'} bg-clip-text text-transparent mb-4 transition-all duration-500`}>FEATURED PROJECTS</h2>
-            <div className={`w-24 h-1 bg-gradient-to-r ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} mx-auto mt-6 transition-all duration-500`}></div>
+            <h2 className={`text-6xl font-bold text-${currentTheme.primary} mb-4`}>FEATURED PROJECTS</h2>
+            <div className={`w-24 h-1 bg-${currentTheme.primary} mx-auto`}></div>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {projects.map((project, idx) => {
               const IconComponent = project.icon;
               return (
-                <div
-                  key={idx}
-                  className={`group ${isDarkTheme ? 'bg-navy-900/50 border-navy-700 hover:border-blue-400/50 hover:shadow-blue-500/20' : 'bg-orange-50/50 border-orange-200 hover:border-orange-400/50 hover:shadow-orange-500/20'} backdrop-blur-sm rounded-2xl p-8 border transition-all duration-300 hover:shadow-lg`}
-                >
+                <div key={idx} className={`group bg-white rounded-2xl p-8 border-2 border-gray-200 hover:border-${currentTheme.primary} transition-all duration-300 hover:shadow-lg hover:shadow-${currentTheme.shadow}`}>
                   <div className="flex items-start gap-4 mb-4">
-                    <div className={`w-14 h-14 ${isDarkTheme ? 'bg-blue-600' : 'bg-orange-600'} rounded-xl flex items-center justify-center flex-shrink-0 shadow-md`}>
+                    <div className={`w-14 h-14 bg-${currentTheme.primary} rounded-xl flex items-center justify-center flex-shrink-0 shadow-md`}>
                       <IconComponent className="w-7 h-7 text-white" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-2">
-                        <h3 className={`text-xl font-bold ${isDarkTheme ? 'text-white group-hover:text-blue-400' : 'text-gray-900 group-hover:text-orange-600'} transition-colors`}>
-                          {project.title}
-                        </h3>
-                        <ExternalLink className={`w-4 h-4 ${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} transition-colors duration-500`} />
+                        <h3 className={`text-xl font-bold text-gray-800 group-hover:text-${currentTheme.primary} transition-colors`}>{project.title}</h3>
+                        <ExternalLink className={`w-4 h-4 text-${currentTheme.primary} flex-shrink-0`} />
                       </div>
                     </div>
                   </div>
-                  <p className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-700'} leading-relaxed mb-3 text-sm transition-colors duration-500`}>
-                    {project.description}
-                  </p>
-                  <p className={`${isDarkTheme ? 'text-gray-500' : 'text-gray-500'} text-xs italic leading-relaxed transition-colors duration-500`}>
-                    {project.detail}
-                  </p>
+                  <p className="text-gray-700 leading-relaxed mb-3 text-sm">{project.description}</p>
+                  <p className="text-gray-500 text-xs italic leading-relaxed">{project.detail}</p>
                 </div>
               );
             })}
@@ -515,51 +331,43 @@ export default function Portfolio() {
       </section>
 
       {/* Proficiency Section */}
-      <section
-        id="proficiency"
-        ref={proficiencyRef}
-        className={`min-h-screen flex items-center py-20 px-6 ${isDarkTheme ? 'bg-navy-950' : 'bg-orange-50'} transition-all duration-500`}
-      >
+      <section id="proficiency" ref={proficiencyRef} className="min-h-screen flex items-center py-20 px-6 bg-gray-50">
         <div className="max-w-7xl mx-auto w-full">
           <div className="mb-16 text-center">
-            <h2 className={`text-7xl font-bold bg-gradient-to-r ${isDarkTheme ? 'from-blue-400 to-blue-600' : 'from-orange-600 to-amber-700'} bg-clip-text text-transparent mb-4 transition-all duration-500`}>PROFICIENCY</h2>
-            <div className={`w-24 h-1 bg-gradient-to-r ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} mx-auto transition-all duration-500`}></div>
-            <p className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'} mt-6 text-lg transition-colors duration-500`}>My expertise across different technology domains</p>
+            <h2 className={`text-6xl font-bold text-${currentTheme.primary} mb-4`}>PROFICIENCY</h2>
+            <div className={`w-24 h-1 bg-${currentTheme.primary} mx-auto`}></div>
+            <p className="text-gray-600 mt-6 text-lg">My expertise across VLSI and electronics domains</p>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {proficiencyData.map((item, idx) => {
               const IconComponent = item.icon;
               return (
-                <div key={idx} className={`group ${isDarkTheme ? 'bg-navy-900 border-navy-700 hover:border-blue-400/50 hover:shadow-blue-500/20' : 'bg-white border-orange-200 hover:border-orange-400/50 hover:shadow-orange-500/20'} rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border hover:-translate-y-2`}>
+                <div key={idx} className={`group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl hover:shadow-${currentTheme.shadow} transition-all duration-500 border border-gray-200 hover:border-${currentTheme.primary} hover:-translate-y-2`}>
                   <div className="flex items-center gap-4 mb-6">
-                    <div className={`w-16 h-16 ${isDarkTheme ? 'bg-gradient-to-br from-blue-500 to-blue-600' : 'bg-gradient-to-br from-orange-500 to-amber-600'} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                    <div className={`w-16 h-16 bg-${currentTheme.primary} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                       <IconComponent className="w-8 h-8 text-white" />
                     </div>
                     <div className="flex-1">
                       <div className="flex justify-between items-center mb-2">
-                        <h3 className={`text-xl font-bold ${isDarkTheme ? 'text-white group-hover:text-blue-400' : 'text-gray-900 group-hover:text-orange-600'} transition-colors`}>{item.category}</h3>
-                        <span className={`text-3xl font-bold bg-gradient-to-r ${isDarkTheme ? 'from-blue-400 to-blue-600' : 'from-orange-600 to-amber-700'} bg-clip-text text-transparent transition-all duration-500`}>{item.percentage}%</span>
+                        <h3 className={`text-xl font-bold text-gray-800 group-hover:text-${currentTheme.primary} transition-colors`}>{item.category}</h3>
+                        <span className={`text-3xl font-bold text-${currentTheme.primary}`}>{item.percentage}%</span>
                       </div>
-                      <div className={`h-4 ${isDarkTheme ? 'bg-navy-800' : 'bg-orange-100'} rounded-full overflow-hidden shadow-inner transition-colors duration-500`}>
+                      <div className="h-4 bg-gray-200 rounded-full overflow-hidden shadow-inner">
                         <div
-                          className={`h-full ${isDarkTheme ? 'bg-gradient-to-r from-blue-500 to-blue-600' : 'bg-gradient-to-r from-orange-500 to-amber-600'} rounded-full transition-all duration-1000 ease-out relative`}
-                          style={{
-                            width: visibleBars.length > 0 ? `${item.percentage}%` : '0%'
-                          }}
+                          className={`h-full bg-${currentTheme.primary} rounded-full transition-all duration-1000 ease-out relative`}
+                          style={{ width: visibleBars.length > 0 ? `${item.percentage}%` : '0%' }}
                         >
                           <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
                         </div>
                       </div>
                     </div>
                   </div>
-                  
-                  <div className={`flex items-center justify-between text-sm ${isDarkTheme ? 'text-gray-400' : 'text-gray-600'} mt-4 transition-colors duration-500`}>
+                  <div className="flex items-center justify-between text-sm text-gray-600 mt-4">
                     <span className="flex items-center gap-2">
-                      <TrendingUp className={`w-4 h-4 ${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} transition-colors duration-500`} />
+                      <TrendingUp className={`w-4 h-4 text-${currentTheme.primary}`} />
                       {item.percentage >= 90 ? 'Expert' : item.percentage >= 85 ? 'Advanced' : 'Proficient'}
                     </span>
-                    <span className={isDarkTheme ? 'text-gray-500' : 'text-gray-400'}>Based on project experience</span>
+                    <span className="text-gray-400">Based on project experience</span>
                   </div>
                 </div>
               );
@@ -568,199 +376,117 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* Skills Section - Single Row Layout */}
-      <section id="skills" className={`min-h-screen flex items-center py-20 px-6 ${isDarkTheme ? 'bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950' : 'bg-white'} relative overflow-hidden transition-all duration-500`}>
-        <div className="absolute inset-0 opacity-5">
-          <div className={`absolute top-20 left-10 w-64 h-64 ${isDarkTheme ? 'bg-blue-500' : 'bg-orange-500'} rounded-full filter blur-3xl animate-pulse transition-colors duration-500`}></div>
-          <div className={`absolute bottom-20 right-10 w-96 h-96 ${isDarkTheme ? 'bg-blue-400' : 'bg-orange-400'} rounded-full filter blur-3xl animate-pulse transition-colors duration-500`} style={{animationDelay: '1s'}}></div>
-        </div>
-
-        <div className="max-w-7xl mx-auto w-full relative z-10">
+      {/* Skills Section */}
+      <section id="skills" className="min-h-screen flex items-center py-20 px-6 bg-white">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="mb-16 text-center">
-            <h2 className={`text-7xl font-bold bg-gradient-to-r ${isDarkTheme ? 'from-blue-400 to-blue-500' : 'from-orange-600 to-amber-700'} bg-clip-text text-transparent mb-4 transition-all duration-500`}>TECHNICAL SKILLS</h2>
-            <div className={`w-24 h-1 bg-gradient-to-r ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} mx-auto transition-all duration-500`}></div>
-            <p className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'} mt-6 text-lg transition-colors duration-500`}>Technologies I work with to build exceptional products</p>
+            <h2 className={`text-6xl font-bold text-${currentTheme.primary} mb-4`}>TECHNICAL SKILLS</h2>
+            <div className={`w-24 h-1 bg-${currentTheme.primary} mx-auto`}></div>
+            <p className="text-gray-600 mt-6 text-lg">Tools and technologies I use in VLSI design and validation</p>
           </div>
-
-          {/* Single Row Grid */}
-          <div className="grid grid-cols-4 gap-6">
-            {/* Languages */}
-            <div className={`group ${isDarkTheme ? 'bg-gradient-to-br from-navy-800/90 to-navy-900/90 border-navy-700 hover:border-blue-400/50 hover:shadow-blue-500/20' : 'bg-gradient-to-br from-white to-orange-50 border-orange-200 hover:border-orange-400/50 hover:shadow-orange-500/20'} backdrop-blur-sm rounded-2xl p-8 shadow-2xl border transition-all duration-500 hover:-translate-y-2`}>
-              <div className="flex items-center gap-3 mb-6">
-                <div className={`w-14 h-14 bg-gradient-to-br ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                  <Code className="w-7 h-7 text-white" />
-                </div>
-                <div>
-                  <h3 className={`text-2xl font-bold ${isDarkTheme ? 'text-white group-hover:text-blue-400' : 'text-gray-900 group-hover:text-orange-600'} transition-colors`}>Languages</h3>
-                  <div className={`w-12 h-1 ${isDarkTheme ? 'bg-blue-400' : 'bg-orange-600'} mt-1 transition-colors duration-500`}></div>
-                </div>
-              </div>
-              
-              <div className="space-y-3">
-                {skills.languages.map((skill, idx) => (
-                  <div key={idx} className={`group/item ${isDarkTheme ? 'bg-navy-800/50 border-navy-700 hover:border-blue-400/50 hover:bg-navy-700/50' : 'bg-orange-50/50 border-orange-300 hover:border-orange-400/50 hover:bg-orange-100/50'} rounded-lg p-3 border transition-all duration-300`}>
-                    <div className="flex items-center gap-3">
-                      <div className={`w-2 h-2 ${isDarkTheme ? 'bg-blue-400' : 'bg-orange-600'} rounded-full group-hover/item:scale-150 transition-transform`}></div>
-                      <span className={`${isDarkTheme ? 'text-gray-300 group-hover/item:text-white' : 'text-gray-700 group-hover/item:text-gray-900'} font-medium transition-colors`}>{skill}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {[
+              { title: 'EDA & Simulation', icon: Cpu, items: skills.eda },
+              { title: 'Lab & Hardware Tools', icon: Activity, items: skills.hardware },
+              { title: 'Programming', icon: Code, items: skills.programming },
+              { title: 'Validation Focus', icon: Zap, items: skills.focus }
+            ].map((cat, catIdx) => {
+              const IconComp = cat.icon;
+              return (
+                <div key={catIdx} className={`group bg-gray-50 rounded-2xl p-10 shadow-lg border-2 border-gray-200 hover:border-${currentTheme.primary} transition-all duration-500 hover:-translate-y-2`}>
+                  <div className="flex items-center gap-4 mb-8">
+                    <div className={`w-20 h-20 bg-${currentTheme.primary} rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                      <IconComp className="w-10 h-10 text-white" />
+                    </div>
+                    <div>
+                      <h3 className={`text-3xl font-bold text-gray-800 group-hover:text-${currentTheme.primary} transition-colors`}>{cat.title}</h3>
+                      <div className={`w-16 h-1 bg-${currentTheme.primary} mt-2`}></div>
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Frameworks */}
-            <div className={`group ${isDarkTheme ? 'bg-gradient-to-br from-navy-800/90 to-navy-900/90 border-navy-700 hover:border-blue-500/50 hover:shadow-blue-500/20' : 'bg-gradient-to-br from-white to-orange-50 border-orange-200 hover:border-orange-500/50 hover:shadow-orange-500/20'} backdrop-blur-sm rounded-2xl p-8 shadow-2xl border transition-all duration-500 hover:-translate-y-2`}>
-              <div className="flex items-center gap-3 mb-6">
-                <div className={`w-14 h-14 bg-gradient-to-br ${isDarkTheme ? 'from-blue-400 to-blue-500' : 'from-orange-500 to-amber-600'} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                  <Layers className="w-7 h-7 text-white" />
-                </div>
-                <div>
-                  <h3 className={`text-2xl font-bold ${isDarkTheme ? 'text-white group-hover:text-blue-400' : 'text-gray-900 group-hover:text-orange-600'} transition-colors`}>Frameworks</h3>
-                  <div className={`w-12 h-1 ${isDarkTheme ? 'bg-blue-400' : 'bg-orange-600'} mt-1 transition-colors duration-500`}></div>
-                </div>
-              </div>
-              
-              <div className="space-y-3">
-                {skills.frameworks.map((skill, idx) => (
-                  <div key={idx} className={`group/item ${isDarkTheme ? 'bg-navy-800/50 border-navy-700 hover:border-blue-400/50 hover:bg-navy-700/50' : 'bg-orange-50/50 border-orange-300 hover:border-orange-400/50 hover:bg-orange-100/50'} rounded-lg p-3 border transition-all duration-300`}>
-                    <div className="flex items-center gap-3">
-                      <div className={`w-2 h-2 ${isDarkTheme ? 'bg-blue-400' : 'bg-orange-600'} rounded-full group-hover/item:scale-150 transition-transform`}></div>
-                      <span className={`${isDarkTheme ? 'text-gray-300 group-hover/item:text-white' : 'text-gray-700 group-hover/item:text-gray-900'} font-medium transition-colors`}>{skill}</span>
-                    </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    {cat.items.map((skill, sIdx) => (
+                      <div key={sIdx} className={`group/item bg-white rounded-xl p-4 border border-gray-200 hover:border-${currentTheme.primary} transition-all duration-300`}>
+                        <div className="flex items-center gap-3">
+                          <div className={`w-3 h-3 bg-${currentTheme.primary} rounded-full group-hover/item:scale-150 transition-transform`}></div>
+                          <span className="text-gray-700 font-medium group-hover/item:text-gray-900 transition-colors">{skill}</span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Databases */}
-            <div className={`group ${isDarkTheme ? 'bg-gradient-to-br from-navy-800/90 to-navy-900/90 border-navy-700 hover:border-blue-500/50 hover:shadow-blue-500/20' : 'bg-gradient-to-br from-white to-orange-50 border-orange-200 hover:border-orange-500/50 hover:shadow-orange-500/20'} backdrop-blur-sm rounded-2xl p-8 shadow-2xl border transition-all duration-500 hover:-translate-y-2`}>
-              <div className="flex items-center gap-3 mb-6">
-                <div className={`w-14 h-14 bg-gradient-to-br ${isDarkTheme ? 'from-blue-600 to-blue-700' : 'from-orange-600 to-amber-700'} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                  <Database className="w-7 h-7 text-white" />
                 </div>
-                <div>
-                  <h3 className={`text-2xl font-bold ${isDarkTheme ? 'text-white group-hover:text-blue-400' : 'text-gray-900 group-hover:text-orange-600'} transition-colors`}>Databases</h3>
-                  <div className={`w-12 h-1 ${isDarkTheme ? 'bg-blue-500' : 'bg-orange-600'} mt-1 transition-colors duration-500`}></div>
-                </div>
-              </div>
-              
-              <div className="space-y-3">
-                {skills.databases.map((skill, idx) => (
-                  <div key={idx} className={`group/item ${isDarkTheme ? 'bg-navy-800/50 border-navy-700 hover:border-blue-500/50 hover:bg-navy-700/50' : 'bg-orange-50/50 border-orange-300 hover:border-orange-500/50 hover:bg-orange-100/50'} rounded-lg p-3 border transition-all duration-300`}>
-                    <div className="flex items-center gap-3">
-                      <div className={`w-2 h-2 ${isDarkTheme ? 'bg-blue-500' : 'bg-orange-600'} rounded-full group-hover/item:scale-150 transition-transform`}></div>
-                      <span className={`${isDarkTheme ? 'text-gray-300 group-hover/item:text-white' : 'text-gray-700 group-hover/item:text-gray-900'} font-medium transition-colors`}>{skill}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Tools */}
-            <div className={`group ${isDarkTheme ? 'bg-gradient-to-br from-navy-800/90 to-navy-900/90 border-navy-700 hover:border-blue-400/50 hover:shadow-blue-500/20' : 'bg-gradient-to-br from-white to-orange-50 border-orange-200 hover:border-orange-400/50 hover:shadow-orange-500/20'} backdrop-blur-sm rounded-2xl p-8 shadow-2xl border transition-all duration-500 hover:-translate-y-2`}>
-              <div className="flex items-center gap-3 mb-6">
-                <div className={`w-14 h-14 bg-gradient-to-br ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-500 to-amber-600'} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                  <Zap className="w-7 h-7 text-white" />
-                </div>
-                <div>
-                  <h3 className={`text-2xl font-bold ${isDarkTheme ? 'text-white group-hover:text-blue-400' : 'text-gray-900 group-hover:text-orange-600'} transition-colors`}>Tools</h3>
-                  <div className={`w-12 h-1 ${isDarkTheme ? 'bg-blue-500' : 'bg-orange-600'} mt-1 transition-colors duration-500`}></div>
-                </div>
-              </div>
-              
-              <div className="space-y-3">
-                {skills.tools.map((skill, idx) => (
-                  <div key={idx} className={`group/item ${isDarkTheme ? 'bg-navy-800/50 border-navy-700 hover:border-blue-500/50 hover:bg-navy-700/50' : 'bg-orange-50/50 border-orange-300 hover:border-orange-500/50 hover:bg-orange-100/50'} rounded-lg p-3 border transition-all duration-300`}>
-                    <div className="flex items-center gap-3">
-                      <div className={`w-2 h-2 ${isDarkTheme ? 'bg-blue-500' : 'bg-orange-600'} rounded-full group-hover/item:scale-150 transition-transform`}></div>
-                      <span className={`${isDarkTheme ? 'text-gray-300 group-hover/item:text-white' : 'text-gray-700 group-hover/item:text-gray-900'} font-medium transition-colors`}>{skill}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Education Section */}
-      <section id="education" className={`py-20 px-6 ${isDarkTheme ? 'bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950' : 'bg-orange-50'} min-h-screen flex items-center transition-all duration-500`}>
+      <section id="education" className="py-20 px-6 bg-gray-50 min-h-screen flex items-center">
         <div className="max-w-6xl mx-auto w-full">
           <div className="mb-16 text-center">
-            <h2 className={`text-7xl font-bold bg-gradient-to-r ${isDarkTheme ? 'from-blue-400 to-blue-500' : 'from-orange-600 to-amber-700'} bg-clip-text text-transparent mb-4 transition-all duration-500`}>EDUCATION</h2>
-            <div className={`w-24 h-1 bg-gradient-to-r ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} mx-auto transition-all duration-500`}></div>
+            <h2 className={`text-6xl font-bold text-${currentTheme.primary} mb-4`}>EDUCATION</h2>
+            <div className={`w-24 h-1 bg-${currentTheme.primary} mx-auto`}></div>
           </div>
-
-          <div className={`${isDarkTheme ? 'bg-gradient-to-br from-navy-800/80 to-navy-900/80 border-navy-700 hover:border-blue-400/50 hover:shadow-blue-500/20' : 'bg-gradient-to-br from-white to-orange-50 border-orange-200 hover:border-orange-400/50 hover:shadow-orange-500/20'} backdrop-blur-sm rounded-3xl p-10 shadow-2xl border transition-all duration-500`}>
+          <div className="bg-white rounded-3xl p-10 shadow-2xl border-2 border-gray-200 hover:shadow-2xl transition-all duration-500">
             <div className="flex items-start justify-between mb-8">
               <div className="flex items-start gap-6">
-                <div className={`w-20 h-20 bg-gradient-to-br ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg transition-all duration-500`}>
+                <div className={`w-20 h-20 bg-${currentTheme.primary} rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg`}>
                   <BookOpen className="w-10 h-10 text-white" />
                 </div>
                 <div>
-                  <h3 className={`text-3xl font-bold ${isDarkTheme ? 'text-white' : 'text-gray-900'} mb-3 transition-colors duration-500`}>
-                    Bachelor of Technology - Computer Science
-                  </h3>
-                  <p className={`text-xl ${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} font-semibold transition-colors duration-500`}>
-                    Institute of Technology, Guru Ghasidas University
-                  </p>
+                  <h3 className="text-3xl font-bold text-gray-800 mb-3">Bachelor of Technology — Electronics Engineering</h3>
+                  <p className={`text-xl text-${currentTheme.textPrimary} font-semibold`}>Banasthali Vidyapith, Rajasthan, India</p>
+                  <p className="text-gray-500 text-sm mt-1">Specialization: VLSI Design & Technology</p>
                 </div>
               </div>
-              <div className={`flex items-center gap-2 ${isDarkTheme ? 'text-gray-400 bg-navy-800/50 border-navy-700' : 'text-gray-600 bg-orange-100 border-orange-300'} px-4 py-2 rounded-lg border transition-all duration-500`}>
-                <Calendar className={`w-5 h-5 ${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} transition-colors duration-500`} />
-                <span className="text-sm font-medium">October 2023 - June 2027</span>
+              <div className="flex items-center gap-2 text-gray-500 bg-gray-50 px-4 py-2 rounded-lg border border-gray-200">
+                <Calendar className={`w-5 h-5 text-${currentTheme.primary}`} />
+                <span className="text-sm font-medium">Jul 2023 – May 2027</span>
               </div>
             </div>
-
             <div className="mb-8 flex items-center gap-4">
               <div className="flex items-center gap-3">
-                <Award className={`w-6 h-6 ${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} transition-colors duration-500`} />
-                <span className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-700'} font-semibold text-lg transition-colors duration-500`}>Current GPA:</span>
+                <Award className={`w-6 h-6 text-${currentTheme.primary}`} />
+                <span className="text-gray-700 font-semibold text-lg">Current CGPA:</span>
               </div>
-              <div className={`px-6 py-3 bg-gradient-to-r ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} text-white rounded-xl font-bold text-2xl shadow-lg transition-all duration-500`}>
-                8.38 / 10.0
-              </div>
-              <div className={`flex-1 h-3 ${isDarkTheme ? 'bg-navy-700' : 'bg-orange-200'} rounded-full overflow-hidden ml-4 transition-colors duration-500`}>
-                <div className={`h-full bg-gradient-to-r ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} rounded-full transition-all duration-500`} style={{width: '83.8%'}}></div>
+              <div className={`px-6 py-3 bg-${currentTheme.primary} text-white rounded-xl font-bold text-2xl shadow-lg`}>9.46 / 10.0</div>
+              <div className="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden ml-4">
+                <div className={`h-full bg-${currentTheme.primary} rounded-full`} style={{width: '94.6%'}}></div>
               </div>
             </div>
-
             <div className="mb-8">
-              <h4 className={`text-xl font-bold ${isDarkTheme ? 'text-white' : 'text-gray-900'} mb-6 flex items-center gap-3 transition-colors duration-500`}>
-                <Sparkles className={`w-6 h-6 ${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} transition-colors duration-500`} />
+              <h4 className="text-xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <Sparkles className={`w-6 h-6 text-${currentTheme.primary}`} />
                 Key Coursework
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {['Operating Systems', 'Data Structures', 'Analysis Of Algorithms', 'OOPS in C++', 'Computer Network', 'IoT'].map((course, idx) => (
-                  <div
-                    key={idx}
-                    className={`group px-5 py-4 ${isDarkTheme ? 'bg-navy-800/50 border-navy-700 hover:border-blue-400/50 hover:bg-navy-700/50' : 'bg-orange-50/50 border-orange-300 hover:border-orange-400/50 hover:bg-orange-100/50'} rounded-xl border transition-all duration-300 flex items-center gap-3`}
-                  >
-                    <div className={`w-2 h-2 ${isDarkTheme ? 'bg-blue-400' : 'bg-orange-600'} rounded-full group-hover:scale-150 transition-transform`}></div>
-                    <span className={`${isDarkTheme ? 'text-gray-300 group-hover:text-white' : 'text-gray-700 group-hover:text-gray-900'} font-medium transition-colors`}>{course}</span>
+                {['Signals and Systems', 'Control Systems', 'CMOS Technology', 'Microfabrication & Characterization', 'Microprocessor & Microcontroller', 'Verilog and VHDL'].map((course, idx) => (
+                  <div key={idx} className={`group px-5 py-4 bg-gray-50 rounded-xl text-gray-700 border border-gray-200 hover:border-${currentTheme.primary} transition-all duration-300 flex items-center gap-3`}>
+                    <div className={`w-2 h-2 bg-${currentTheme.primary} rounded-full group-hover:scale-150 transition-transform`}></div>
+                    <span className="font-medium group-hover:text-gray-900 transition-colors">{course}</span>
                   </div>
                 ))}
               </div>
             </div>
-
             <div>
-              <h4 className={`text-xl font-bold ${isDarkTheme ? 'text-white' : 'text-gray-900'} mb-6 flex items-center gap-3 transition-colors duration-500`}>
-                <Award className={`w-6 h-6 ${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} transition-colors duration-500`} />
-                Academic Achievements & Leadership
+              <h4 className="text-xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <Award className={`w-6 h-6 text-${currentTheme.primary}`} />
+                Certifications & Strengths
               </h4>
               <div className="space-y-4">
                 {[
-                  'Participated in NASA Space Apps Challenge 2025, developing a solution for stellar stories – October 2025',
-                  'Completed a cybersecurity internship with E-cell IIT Roorkee, enhancing network security protocols – January 2024',
-                  'Selected for internal Smart India Hackathon 2025, for a project on AI-driven traffic management solutions – December 2025',
-                ].map((achievement, idx) => (
-                  <div key={idx} className={`flex items-start gap-4 p-4 ${isDarkTheme ? 'bg-navy-800/30 border-navy-700/50 hover:border-blue-400/30' : 'bg-orange-50/30 border-orange-300/50 hover:border-orange-400/30'} rounded-xl border transition-all duration-300 group`}>
-                    <div className={`w-8 h-8 bg-gradient-to-br ${isDarkTheme ? 'from-blue-500/20 to-blue-600/20 border-blue-400/30' : 'from-orange-500/20 to-amber-600/20 border-orange-400/30'} rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 border group-hover:scale-110 transition-transform`}>
-                      <svg className={`w-5 h-5 ${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} transition-colors duration-500`} fill="currentColor" viewBox="0 0 20 20">
+                  'VLSI Design Certification — National Institute of Electronics & Information Technology (NIELIT), Calicut',
+                  'Strong analytical and debugging mindset for hardware systems',
+                  'Experience documenting experimental and simulation results',
+                  'Passport No. IO594265 — Available for international opportunities'
+                ].map((item, idx) => (
+                  <div key={idx} className={`flex items-start gap-4 p-4 bg-gray-50 rounded-xl border border-gray-200 hover:border-${currentTheme.primary} transition-all duration-300 group`}>
+                    <div className={`w-8 h-8 bg-${currentTheme.light} rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 border border-${currentTheme.lightBorder} group-hover:scale-110 transition-transform`}>
+                      <svg className={`w-5 h-5 text-${currentTheme.primary}`} fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                     </div>
-                    <span className={`${isDarkTheme ? 'text-gray-300 group-hover:text-white' : 'text-gray-700 group-hover:text-gray-900'} leading-relaxed text-lg transition-colors`}>{achievement}</span>
+                    <span className="text-gray-700 leading-relaxed text-lg group-hover:text-gray-900 transition-colors">{item}</span>
                   </div>
                 ))}
               </div>
@@ -770,163 +496,97 @@ export default function Portfolio() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className={`py-20 px-6 ${isDarkTheme ? 'bg-navy-950' : 'bg-white'} min-h-screen flex items-center transition-all duration-500`}>
+      <section id="contact" className="py-20 px-6 bg-white min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="text-center mb-16">
-            <h2 className={`text-7xl font-bold bg-gradient-to-r ${isDarkTheme ? 'from-blue-400 to-blue-600' : 'from-orange-600 to-amber-700'} bg-clip-text text-transparent mb-4 transition-all duration-500`}>GET IN TOUCH</h2>
-            <div className={`w-24 h-1 bg-gradient-to-r ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} mx-auto transition-all duration-500`}></div>
+            <h2 className={`text-6xl font-bold text-${currentTheme.primary} mb-4`}>GET IN TOUCH</h2>
+            <div className={`w-24 h-1 bg-${currentTheme.primary} mx-auto`}></div>
           </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <h3 className={`text-3xl font-bold ${isDarkTheme ? 'text-white' : 'text-gray-900'} mb-8 transition-colors duration-500`}>Contact Information</h3>
-
+              <h3 className="text-3xl font-bold text-gray-800 mb-8">Contact Information</h3>
               <div className="space-y-6 mb-12">
-                <div className={`flex items-start gap-4 p-6 ${isDarkTheme ? 'bg-navy-900 border-navy-700 hover:border-blue-400/50' : 'bg-white border-orange-200 hover:border-orange-400/50'} rounded-2xl shadow-lg border transition-all duration-300 hover:shadow-xl`}>
-                  <div className={`w-14 h-14 bg-gradient-to-br ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} rounded-xl flex items-center justify-center flex-shrink-0 shadow-md transition-all duration-500`}>
-                    <Mail className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h4 className={`text-lg font-bold ${isDarkTheme ? 'text-white' : 'text-gray-900'} mb-1 transition-colors duration-500`}>Email</h4>
-                    <p className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'} transition-colors duration-500`}>nirajdubey2305@gmail.com</p>
-                  </div>
-                </div>
-
-                <div className={`flex items-start gap-4 p-6 ${isDarkTheme ? 'bg-navy-900 border-navy-700 hover:border-blue-400/50' : 'bg-white border-orange-200 hover:border-orange-400/50'} rounded-2xl shadow-lg border transition-all duration-300 hover:shadow-xl`}>
-                  <div className={`w-14 h-14 bg-gradient-to-br ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} rounded-xl flex items-center justify-center flex-shrink-0 shadow-md transition-all duration-500`}>
-                    <Phone className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h4 className={`text-lg font-bold ${isDarkTheme ? 'text-white' : 'text-gray-900'} mb-1 transition-colors duration-500`}>Phone</h4>
-                    <p className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'} transition-colors duration-500`}>+91 9911584750</p>
-                  </div>
-                </div>
-
-                <div className={`flex items-start gap-4 p-6 ${isDarkTheme ? 'bg-navy-900 border-navy-700 hover:border-blue-400/50' : 'bg-white border-orange-200 hover:border-orange-400/50'} rounded-2xl shadow-lg border transition-all duration-300 hover:shadow-xl`}>
-                  <div className={`w-14 h-14 bg-gradient-to-br ${isDarkTheme ? 'from-blue-500 to-blue-600' : 'from-orange-600 to-amber-700'} rounded-xl flex items-center justify-center flex-shrink-0 shadow-md transition-all duration-500`}>
-                    <MapPin className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h4 className={`text-lg font-bold ${isDarkTheme ? 'text-white' : 'text-gray-900'} mb-1 transition-colors duration-500`}>Location</h4>
-                    <p className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'} transition-colors duration-500`}>Delhi, India</p>
-                  </div>
-                </div>
+                {[
+                  { icon: Mail, label: 'Email', value: 'ap25sharma@gmail.com' },
+                  { icon: Phone, label: 'Phone', value: '+91-9314168290' },
+                  { icon: MapPin, label: 'Location', value: 'New Delhi, India' }
+                ].map((contact, idx) => {
+                  const IconComp = contact.icon;
+                  return (
+                    <div key={idx} className={`flex items-start gap-4 p-6 bg-gray-50 rounded-2xl shadow-lg border border-gray-200 hover:border-${currentTheme.primary} transition-all duration-300`}>
+                      <div className={`w-14 h-14 bg-${currentTheme.primary} rounded-xl flex items-center justify-center flex-shrink-0 shadow-md`}>
+                        <IconComp className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="text-lg font-bold text-gray-800 mb-1">{contact.label}</h4>
+                        <p className="text-gray-600">{contact.value}</p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-
               <div>
-                <h3 className={`text-2xl font-bold ${isDarkTheme ? 'text-white' : 'text-gray-900'} mb-6 transition-colors duration-500`}>Connect With Me</h3>
+                <h3 className="text-2xl font-bold text-gray-800 mb-6">Connect With Me</h3>
                 <div className="flex gap-4">
-                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" className={`w-14 h-14 ${isDarkTheme ? 'bg-navy-900 hover:bg-blue-500 border-navy-700' : 'bg-white hover:bg-orange-600 border-orange-200'} rounded-xl flex items-center justify-center transition-all duration-300 border-2 shadow-md group`}>
-                    <Github className={`w-6 h-6 ${isDarkTheme ? 'text-gray-300 group-hover:text-white' : 'text-gray-700 group-hover:text-white'} transition-colors`} />
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className={`w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center hover:bg-${currentTheme.primary} transition-all duration-300 border-2 border-gray-200 hover:border-${currentTheme.primary} shadow-md group`}>
+                    <Linkedin className="w-6 h-6 text-gray-700 group-hover:text-white transition-colors" />
                   </a>
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className={`w-14 h-14 ${isDarkTheme ? 'bg-navy-900 hover:bg-blue-500 border-navy-700' : 'bg-white hover:bg-orange-600 border-orange-200'} rounded-xl flex items-center justify-center transition-all duration-300 border-2 shadow-md group`}>
-                    <Linkedin className={`w-6 h-6 ${isDarkTheme ? 'text-gray-300 group-hover:text-white' : 'text-gray-700 group-hover:text-white'} transition-colors`} />
-                  </a>
-                  <a href="https://portfolio.com" target="_blank" rel="noopener noreferrer" className={`w-14 h-14 ${isDarkTheme ? 'bg-navy-900 hover:bg-blue-500 border-navy-700' : 'bg-white hover:bg-orange-600 border-orange-200'} rounded-xl flex items-center justify-center transition-all duration-300 border-2 shadow-md group`}>
-                    <Globe className={`w-6 h-6 ${isDarkTheme ? 'text-gray-300 group-hover:text-white' : 'text-gray-700 group-hover:text-white'} transition-colors`} />
-                  </a>
-                  <a href="mailto:nirajdubey2305@gmail.com" className={`w-14 h-14 ${isDarkTheme ? 'bg-navy-900 hover:bg-blue-500 border-navy-700' : 'bg-white hover:bg-orange-600 border-orange-200'} rounded-xl flex items-center justify-center transition-all duration-300 border-2 shadow-md group`}>
-                    <Mail className={`w-6 h-6 ${isDarkTheme ? 'text-gray-300 group-hover:text-white' : 'text-gray-700 group-hover:text-white'} transition-colors`} />
+                  <a href="mailto:ap25sharma@gmail.com" className={`w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center hover:bg-${currentTheme.primary} transition-all duration-300 border-2 border-gray-200 hover:border-${currentTheme.primary} shadow-md group`}>
+                    <Mail className="w-6 h-6 text-gray-700 group-hover:text-white transition-colors" />
                   </a>
                 </div>
               </div>
             </div>
-
             <div>
-              <h3 className={`text-3xl font-bold ${isDarkTheme ? 'text-white' : 'text-gray-900'} mb-8 transition-colors duration-500`}>Send a Message</h3>
-
+              <h3 className="text-3xl font-bold text-gray-800 mb-8">Send a Message</h3>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label className={`block ${isDarkTheme ? 'text-gray-300' : 'text-gray-700'} text-sm font-medium mb-2 transition-colors duration-500`}>Your Name</label>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    placeholder="John Doe"
-                    className={`w-full px-4 py-3 ${isDarkTheme ? 'bg-navy-900 border-navy-700 text-white placeholder-gray-500 focus:border-blue-500' : 'bg-white border-orange-200 text-gray-900 placeholder-gray-400 focus:border-orange-600'} border-2 rounded-lg focus:outline-none transition-all duration-300`}
-                  />
+                  <label className="block text-gray-700 text-sm font-medium mb-2">Your Name</label>
+                  <input type="text" name="name" required placeholder="John Doe" className={`w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:border-${currentTheme.primary} transition-colors`} />
                 </div>
-
                 <div>
-                  <label className={`block ${isDarkTheme ? 'text-gray-300' : 'text-gray-700'} text-sm font-medium mb-2 transition-colors duration-500`}>Your Email</label>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    placeholder="john@example.com"
-                    className={`w-full px-4 py-3 ${isDarkTheme ? 'bg-navy-900 border-navy-700 text-white placeholder-gray-500 focus:border-blue-500' : 'bg-white border-orange-200 text-gray-900 placeholder-gray-400 focus:border-orange-600'} border-2 rounded-lg focus:outline-none transition-all duration-300`}
-                  />
+                  <label className="block text-gray-700 text-sm font-medium mb-2">Your Email</label>
+                  <input type="email" name="email" required placeholder="john@example.com" className={`w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:border-${currentTheme.primary} transition-colors`} />
                 </div>
-
                 <div>
-                  <label className={`block ${isDarkTheme ? 'text-gray-300' : 'text-gray-700'} text-sm font-medium mb-2 transition-colors duration-500`}>Subject</label>
-                  <input
-                    type="text"
-                    name="subject"
-                    required
-                    placeholder="Project Collaboration"
-                    className={`w-full px-4 py-3 ${isDarkTheme ? 'bg-navy-900 border-navy-700 text-white placeholder-gray-500 focus:border-blue-500' : 'bg-white border-orange-200 text-gray-900 placeholder-gray-400 focus:border-orange-600'} border-2 rounded-lg focus:outline-none transition-all duration-300`}
-                  />
+                  <label className="block text-gray-700 text-sm font-medium mb-2">Subject</label>
+                  <input type="text" name="subject" required placeholder="VLSI Internship / Collaboration" className={`w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:border-${currentTheme.primary} transition-colors`} />
                 </div>
-
                 <div>
-                  <label className={`block ${isDarkTheme ? 'text-gray-300' : 'text-gray-700'} text-sm font-medium mb-2 transition-colors duration-500`}>Message</label>
-                  <textarea
-                    name="message"
-                    required
-                    rows="5"
-                    placeholder="Your message here..."
-                    className={`w-full px-4 py-3 ${isDarkTheme ? 'bg-navy-900 border-navy-700 text-white placeholder-gray-500 focus:border-blue-500' : 'bg-white border-orange-200 text-gray-900 placeholder-gray-400 focus:border-orange-600'} border-2 rounded-lg focus:outline-none transition-all duration-300 resize-none`}
-                  ></textarea>
+                  <label className="block text-gray-700 text-sm font-medium mb-2">Message</label>
+                  <textarea name="message" required rows="5" placeholder="Your message here..." className={`w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:border-${currentTheme.primary} transition-colors resize-none`}></textarea>
                 </div>
-
                 {formStatus === 'success' && (
                   <div className="p-4 bg-green-50 border border-green-500 rounded-lg text-green-700 flex items-center gap-2">
-                    <CheckCircle2 className="w-5 h-5" />
-                    <span>Message sent successfully!</span>
+                    <CheckCircle2 className="w-5 h-5" /><span>Message sent successfully!</span>
                   </div>
                 )}
-
                 {formStatus === 'error' && (
                   <div className="p-4 bg-red-50 border border-red-500 rounded-lg text-red-700">
-                    Failed to send message. Please try again or email directly.
+                    Failed to send. Please email directly at ap25sharma@gmail.com
                   </div>
                 )}
-
-                <button
-                  type="submit"
-                  disabled={formStatus === 'sending'}
-                  className={`w-full px-8 py-4 bg-gradient-to-r ${isDarkTheme ? 'from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-blue-500/30' : 'from-orange-600 to-amber-700 hover:from-orange-700 hover:to-amber-800 shadow-orange-500/30'} text-white rounded-lg font-bold text-lg transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed`}
-                >
+                <button type="submit" disabled={formStatus === 'sending'} className={`w-full px-8 py-4 bg-${currentTheme.primary} text-white font-bold rounded-lg text-lg hover:bg-${currentTheme.primaryHover} transition-all flex items-center justify-center gap-2 shadow-lg shadow-${currentTheme.shadow} disabled:opacity-50 disabled:cursor-not-allowed`}>
                   <Send className="w-5 h-5" />
                   {formStatus === 'sending' ? 'Sending...' : 'Send Message'}
                 </button>
               </form>
             </div>
           </div>
-
           <div className="mt-16 text-center">
-            <div className={`inline-block ${isDarkTheme ? 'bg-navy-900 border-navy-700' : 'bg-white border-orange-200'} rounded-2xl px-8 py-4 border-2 shadow-lg transition-all duration-500`}>
-              <p className={`${isDarkTheme ? 'text-white' : 'text-gray-900'} text-sm font-medium transition-colors duration-500`}>
-                Currently studying at <span className={`font-bold ${isDarkTheme ? 'text-blue-400' : 'text-orange-600'} transition-colors duration-500`}>Guru Ghasidas University</span>
-              </p>
-              <p className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'} text-sm mt-1 transition-colors duration-500`}>
-                B.Tech Computer Science & Engineering • CGPA: 8.38/10
-              </p>
+            <div className="inline-block bg-gray-50 rounded-2xl px-8 py-4 border-2 border-gray-200 shadow-lg">
+              <p className="text-gray-800 text-sm font-medium">Currently studying at <span className={`font-bold text-${currentTheme.primary}`}>Banasthali Vidyapith</span></p>
+              <p className="text-gray-600 text-sm mt-1">B.Tech Electronics Engineering (VLSI) • CGPA: 9.46/10</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className={`py-8 px-6 ${isDarkTheme ? 'bg-navy-950 border-navy-800' : 'bg-orange-100 border-orange-200'} text-center border-t transition-all duration-500`}>
+      <footer className="py-8 px-6 bg-gray-900 text-center border-t border-gray-800">
         <div className="max-w-7xl mx-auto">
-          <p className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'} transition-colors duration-500`}>
-            © 2026 Neeraj Kumar Dubey. All rights reserved.
-          </p>
-          <p className={`${isDarkTheme ? 'text-gray-500' : 'text-gray-500'} text-sm mt-2 transition-colors duration-500`}>
-            Building scalable solutions, one line of code at a time
-          </p>
+          <p className="text-gray-400">© 2026 Apoorva Sharma. All rights reserved.</p>
+          <p className="text-gray-500 text-sm mt-2">Designing the future of silicon, one circuit at a time</p>
         </div>
       </footer>
     </div>
